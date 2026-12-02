@@ -21,6 +21,7 @@ endif()
 add_library(sample_lib STATIC
   src/math/calc.cpp
   src/math/stats.cpp
+  src/text/slug.cpp
   src/text/strutil.cpp
 )
 target_include_directories(sample_lib PUBLIC src)
@@ -31,5 +32,6 @@ add_executable(unit_tests
   tests/test_stats.cpp
   tests/test_strutil.cpp
   tests/test_ring_buffer.cpp
+  tests/test_slug.cpp
 )
 target_link_libraries(unit_tests PRIVATE sample_lib GTest::gtest_main)
