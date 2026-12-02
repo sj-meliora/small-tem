@@ -16,3 +16,8 @@ TYPED_TEST(RingBufferTest, KeepsLatestElements) {
   EXPECT_EQ(buffer.size(), 2u);
   EXPECT_EQ(buffer.front(), 2);
 }
+
+TYPED_TEST(RingBufferTest, StartsEmpty) {
+  container::RingBuffer<TypeParam, 2> buffer;
+  EXPECT_EQ(buffer.size(), 0u);
+}
