@@ -9,6 +9,7 @@
 - `.github/workflows/bundle-and-email.yml`: 저장소 전체를 git bundle로 묶어 메일로 전송하는 워크플로. 사내 GHE로 반입하는 경로이며, PR이 `main`에 머지되거나 수동으로 실행할 때 동작한다. 저장소의 secrets에 `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_TO`가 등록되어 있어야 한다.
 - `.claude/output-styles/fluent-korean.md`: 이 저장소에서 기본으로 사용하는 출력 스타일. `nightwatch-logbook`에서 가져왔다.
 - `.claude/settings.json`: 위 출력 스타일을 기본값으로 지정하는 설정.
+- `REQUIREMENT.md`: 요구사항. 이 프로젝트가 무엇을 해야 하는지는 이 문서를 기준으로 판단한다.
 
 ## 대상 환경
 
