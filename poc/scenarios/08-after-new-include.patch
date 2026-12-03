@@ -1,0 +1,12 @@
+diff --git a/sample/src/math/calc.h b/sample/src/math/calc.h
+index c87fa8d..62f8989 100644
+--- a/sample/src/math/calc.h
++++ b/sample/src/math/calc.h
+@@ -4,6 +4,7 @@
+ 
+ namespace math {
+ 
++// 두 값을 더한다.
+ core::i64 add(core::i64 a, core::i64 b);
+ core::i64 clamp(core::i64 value, core::i64 low, core::i64 high);
+ 

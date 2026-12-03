@@ -1,0 +1,69 @@
+[
+  {
+    "patch": "01-impl-only.patch",
+    "title": "refactor(sample): clamp의 구현을 한 줄로 정리",
+    "description": "구현 파일만 바뀐 경우다. calc.h를 포함하는 테스트와, 구현에서만 calc에 의존하는 stats의 테스트가 함께 선택되어야 한다.",
+    "expected_suites": [
+      "CalcTest",
+      "Basic/StatsTest"
+    ]
+  },
+  {
+    "patch": "02-header.patch",
+    "title": "docs(sample): trim의 선언에 설명 추가",
+    "description": "헤더가 바뀐 경우다. 그 헤더를 포함하는 테스트만 선택되어야 한다.",
+    "expected_suites": [
+      "StrUtilTest"
+    ]
+  },
+  {
+    "patch": "03-shared-header.patch",
+    "title": "feat(sample): 부호 없는 64비트 정수의 별칭 추가",
+    "description": "여러 모듈이 포함하는 공용 헤더가 바뀐 경우다. types.h를 포함하지 않는 strutil의 테스트는 선택되지 않아야 한다.",
+    "expected_suites": [
+      "CalcTest",
+      "Basic/StatsTest",
+      "RingBufferTest/0",
+      "RingBufferTest/1"
+    ]
+  },
+  {
+    "patch": "04-test-only.patch",
+    "title": "test(sample): 빈 RingBuffer의 크기를 확인하는 테스트 추가",
+    "description": "테스트 파일만 바뀐 경우다. 그 파일의 스위트만 선택되어야 한다.",
+    "expected_suites": [
+      "RingBufferTest/0",
+      "RingBufferTest/1"
+    ]
+  },
+  {
+    "patch": "05-docs-only.patch",
+    "title": "docs(sample): 샘플 프로젝트의 설명 추가",
+    "description": "빌드와 무관한 파일만 바뀐 경우다. 아무 테스트도 선택되지 않아야 한다.",
+    "expected_suites": []
+  },
+  {
+    "patch": "06-new-module.patch",
+    "title": "feat(sample): slugify 모듈과 테스트 추가",
+    "description": "새 소스와 새 테스트 파일을 CMakeLists.txt에 등록한 경우다. 빌드 설정이 바뀌면 영향의 범위를 판단할 수 없으므로 전체를 실행해야 한다.",
+    "expected_suites": "all"
+  },
+  {
+    "patch": "07-new-include.patch",
+    "title": "refactor(sample): trim이 길이 계산에 calc를 사용하도록 변경",
+    "description": "변경 자체가 새 의존 관계를 만드는 경우다. 빌드하기 전의 의존성 정보에는 이 관계가 없지만, 바뀐 파일이 직접 선택의 원인이 되므로 결과는 같아야 한다.",
+    "expected_suites": [
+      "StrUtilTest"
+    ]
+  },
+  {
+    "patch": "08-after-new-include.patch",
+    "title": "docs(sample): add의 선언에 설명 추가",
+    "description": "직전 커밋에서 strutil의 구현이 calc에 의존하게 되었으므로, calc.h가 바뀌면 strutil의 테스트도 선택되어야 한다.",
+    "expected_suites": [
+      "CalcTest",
+      "Basic/StatsTest",
+      "StrUtilTest"
+    ]
+  }
+]
